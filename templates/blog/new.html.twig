@@ -1,8 +1,36 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Nouvel article{% endblock %}
+{% block title %}Nouvel article — Mon Blog{% endblock %}
 
 {% block body %}
-    <h1>Nouvel article</h1>
-    {{ form(form) }}
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6">Nouvel article</h1>
+
+        {{ form_start(form, {'attr': {'class': 'space-y-5'}}) }}
+
+        <div>
+            {{ form_label(form.title, null, {'label_attr': {'class': 'block text-sm font-medium text-slate-700 mb-1'}}) }}
+            {{ form_widget(form.title, {'attr': {'class': 'w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+            {{ form_errors(form.title) }}
+        </div>
+
+        <div>
+            {{ form_label(form.content, null, {'label_attr': {'class': 'block text-sm font-medium text-slate-700 mb-1'}}) }}
+            {{ form_widget(form.content, {'attr': {'class': 'w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'rows': 6}}) }}
+            {{ form_errors(form.content) }}
+        </div>
+
+        {{ form_widget(form._token) }}
+
+        <div class="flex gap-3 pt-2">
+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition">
+                Publier
+            </button>
+            <a href="{{ path('app_blog_index') }}" class="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                Annuler
+            </a>
+        </div>
+
+        {{ form_end(form, {'render_rest': false}) }}
+    </div>
 {% endblock %}
