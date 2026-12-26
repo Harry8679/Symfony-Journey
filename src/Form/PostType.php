@@ -14,10 +14,10 @@ class PostType extends AbstractType
         $builder
             ->add('title')
             ->add('content')
-            ->add('createdAt', null, [
-                'widget' => 'single_text'
-            ])
-            ->add('slug')
+            // ->add('createdAt', null, [
+            //     'widget' => 'single_text'
+            // ])
+            // ->add('slug')
         ;
     }
 
