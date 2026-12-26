@@ -35,6 +35,8 @@ final class BlogController extends AbstractController
             $em->flush();
         }
 
-        return $this->render('blog/new.html.twig');
+        return $this->render('blog/new.html.twig', [
+            'form' => $form,
+        ]);
     }
 }
